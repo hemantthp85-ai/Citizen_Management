@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Issue — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="report_issue.html" class="active">Report Issue</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="login.html" id="nav-login" class="nav-btn btn">Sign In</a></li>
+    <li><a href="#" id="nav-dashboard" class="hidden">Dashboard</a></li>
+    <li><a href="#" id="nav-logout" class="hidden" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="hero-badge">🚨 CITIZEN COMPLAINT SYSTEM</div>
+    <h1 class="page-title">Report a Civic Issue</h1>
+    <p class="page-subtitle">Our AI system will automatically classify and prioritize your complaint</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start">
+    <!-- Form -->
+    <div class="card">
+      <div id="form-alert"></div>
+
+      <!-- Success ticket display -->
+      <div id="ticket-result" class="hidden" style="background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.25);border-radius:var(--radius-lg);padding:24px;margin-bottom:24px">
+        <div style="font-size:20px;margin-bottom:8px">✅ Complaint Submitted!</div>
+        <div style="font-family:var(--font-mono);font-size:24px;color:var(--accent-green);margin-bottom:16px" id="ticket-id-display">—</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius)">
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;font-family:var(--font-mono)">Category</div>
+            <div id="ticket-category" style="font-weight:600">—</div>
+          </div>
+          <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius)">
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;font-family:var(--font-mono)">Priority</div>
+            <div id="ticket-priority" style="font-weight:600">—</div>
+          </div>
+        </div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:12px">Save your ticket ID to track the complaint status.</p>
+      </div>
+
+      <form id="report-form" enctype="multipart/form-data">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label>Your Full Name *</label>
+            <input type="text" name="citizen_name" placeholder="Rajesh Kumar" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="citizen_email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Issue Description *</label>
+          <textarea name="description" rows="5" placeholder="Describe the civic problem in detail. Include what, when, and how severe it is. Example: Large pothole on the main road near the bus stop causing traffic jams and damage to vehicles..." required></textarea>
+          <div class="input-hint">🧠 AI will automatically detect category and priority from your description</div>
+        </div>
+
+        <div class="form-group">
+          <label>Location / Address *</label>
+          <input type="text" name="location" placeholder="e.g. MG Road near Metro Station, Bangalore" required>
+        </div>
+
+        <div class="form-group">
+          <label>Attach Photo (Optional)</label>
+          <div class="file-upload-area">
+            <input type="file" name="image" accept="image/*" id="img-input" onchange="previewImage(this)">
+            <div id="upload-content">
+              <div class="upload-icon">📸</div>
+              <div class="upload-text">Click to upload or drag & drop<br><span style="font-size:11px;color:var(--text-muted)">PNG, JPG up to 10MB</span></div>
+            </div>
+          </div>
+          <img id="img-preview" style="display:none;max-width:100%;max-height:200px;margin-top:12px;border-radius:var(--radius);border:1px solid var(--border)">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          🚀 Submit Complaint
+        </button>
+      </form>
+    </div>
+
+    <!-- Info sidebar -->
+    <div>
+      <div class="card mb-3">
+        <div class="card-title">🧠 AI Auto-Detection</div>
+        <div class="card-subtitle">Based on your description</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius)">
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;font-family:var(--font-mono);text-transform:uppercase">Category Keywords</div>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.8">
+              pothole → Road Issue<br>
+              garbage → Sanitation<br>
+              water → Water Supply<br>
+              drain → Drainage<br>
+              streetlight → Electricity
+            </div>
+          </div>
+          <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius)">
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;font-family:var(--font-mono);text-transform:uppercase">Priority Detection</div>
+            <div style="font-size:12px;line-height:2">
+              <span class="badge badge-high">High</span> accident, flood, danger<br>
+              <span class="badge badge-medium">Medium</span> pothole, garbage<br>
+              <span class="badge badge-low">Low</span> minor, cosmetic
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-title">📋 What to Include</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:2">
+          ✓ Exact location or landmark<br>
+          ✓ How long the issue exists<br>
+          ✓ Severity and impact<br>
+          ✓ Number of people affected<br>
+          ✓ Any previous complaints filed
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏱ Resolution Times</div>
+        <div style="font-size:13px;line-height:2.2">
+          <span class="badge badge-high">High</span> 24–48 hours<br>
+          <span class="badge badge-medium">Medium</span> 5–10 days<br>
+          <span class="badge badge-low">Low</span> 15–30 days
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+function previewImage(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      document.getElementById('img-preview').src = e.target.result;
+      document.getElementById('img-preview').style.display = 'block';
+      document.getElementById('upload-content').innerHTML = `<div class="upload-icon">✅</div><div class="upload-text">${input.files[0].name}</div>`;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+</body>
+</html>

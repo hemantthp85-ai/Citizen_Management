@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="report_issue.html">Report Issue</a></li>
+  </ul>
+</nav>
+
+<div style="min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:40px 1rem">
+  <div style="width:100%;max-width:400px">
+
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="logo-icon" style="width:56px;height:56px;font-size:28px;margin:0 auto 16px">🏛</div>
+      <h1 style="font-size:24px;margin-bottom:6px">Sign in to NCIP</h1>
+      <p style="color:var(--text-secondary);font-size:14px">Access your civic dashboard</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div style="display:flex;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:4px;margin-bottom:24px">
+      <button id="tab-login" onclick="switchTab('login')" style="flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:var(--accent-blue);color:white;transition:all 0.2s">Sign In</button>
+      <button id="tab-register" onclick="switchTab('register')" style="flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:transparent;color:var(--text-secondary);transition:all 0.2s">Register</button>
+    </div>
+
+    <div id="login-alert"></div>
+    <div id="register-alert"></div>
+
+    <!-- Login Form -->
+    <div id="login-panel" class="card">
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Sign In →</button>
+      </form>
+      <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+        <p style="font-size:12px;color:var(--text-secondary);text-align:center;margin-bottom:12px">Demo Credentials:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button onclick="fillDemo('citizen@demo.com','demo123')" class="btn btn-secondary btn-sm">👤 Citizen</button>
+          <button onclick="fillDemo('officer@demo.com','demo123')" class="btn btn-secondary btn-sm">👮 Officer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-panel" class="card hidden">
+      <form id="register-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullname" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Choose a strong password" required>
+        </div>
+        <div class="form-group">
+          <label>Account Type</label>
+          <select name="role">
+            <option value="citizen">Citizen</option>
+            <option value="officer">Government Officer</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Create Account →</button>
+      </form>
+    </div>
+
+    <p style="text-align:center;color:var(--text-secondary);font-size:12px;margin-top:24px">
+      By using NCIP, you agree to our <a href="#" style="color:var(--accent-cyan)">Terms of Service</a>
+    </p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+  function switchTab(tab) {
+    const isLogin = tab === 'login';
+    document.getElementById('login-panel').classList.toggle('hidden', !isLogin);
+    document.getElementById('register-panel').classList.toggle('hidden', isLogin);
+    document.getElementById('tab-login').style.cssText = isLogin
+      ? 'flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:var(--accent-blue);color:white;transition:all 0.2s'
+      : 'flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:transparent;color:var(--text-secondary);transition:all 0.2s';
+    document.getElementById('tab-register').style.cssText = !isLogin
+      ? 'flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:var(--accent-blue);color:white;transition:all 0.2s'
+      : 'flex:1;padding:8px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font-sans);font-size:13px;font-weight:600;background:transparent;color:var(--text-secondary);transition:all 0.2s';
+  }
+
+  function fillDemo(email, password) {
+    document.querySelector('#login-form [name="email"]').value = email;
+    document.querySelector('#login-form [name="password"]').value = password;
+  }
+</script>
+</body>
+</html>

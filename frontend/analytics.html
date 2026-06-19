@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="analytics.html" class="active">Analytics</a></li>
+    <li><a href="login.html" id="nav-login" class="nav-btn btn">Sign In</a></li>
+    <li><a href="#" id="nav-dashboard" class="hidden">Dashboard</a></li>
+    <li><a href="#" id="nav-logout" class="hidden" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="hero-badge">📊 LIVE DATA</div>
+    <h1 class="page-title">Analytics Dashboard</h1>
+    <p class="page-subtitle">Real-time civic complaint statistics and trends</p>
+  </div>
+
+  <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="stat-card blue"><div class="stat-label">Total</div><div class="stat-value" id="an-total">—</div></div>
+    <div class="stat-card orange"><div class="stat-label">Pending</div><div class="stat-value" id="an-pending">—</div></div>
+    <div class="stat-card blue"><div class="stat-label">In Progress</div><div class="stat-value" id="an-progress">—</div></div>
+    <div class="stat-card green"><div class="stat-label">Resolved</div><div class="stat-value" id="an-resolved">—</div></div>
+  </div>
+
+  <div class="charts-grid" style="margin-top:32px">
+    <div class="chart-card">
+      <h3>Status Distribution</h3>
+      <p>Complaint status breakdown</p>
+      <canvas id="statusChart" height="260"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Priority Levels</h3>
+      <p>High / Medium / Low distribution</p>
+      <canvas id="priorityChart" height="260"></canvas>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card" style="grid-column:1/-1">
+      <h3>Category Distribution</h3>
+      <p>Complaints by civic category</p>
+      <canvas id="categoryChart" height="180"></canvas>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card" style="grid-column:1/-1">
+      <h3>Monthly Trend</h3>
+      <p>Complaint volume over time this year</p>
+      <canvas id="monthlyChart" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

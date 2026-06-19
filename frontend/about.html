@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="login.html" id="nav-login" class="nav-btn btn">Sign In</a></li>
+    <li><a href="#" id="nav-dashboard" class="hidden">Dashboard</a></li>
+    <li><a href="#" id="nav-logout" class="hidden" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header" style="max-width:700px">
+    <div class="hero-badge">ABOUT THE PLATFORM</div>
+    <h1 class="page-title">National Civic Intelligence Platform</h1>
+    <p style="color:var(--text-secondary);font-size:16px;line-height:1.8;margin-top:12px">
+      NCIP is an AI-powered citizen grievance management system that enables transparent,
+      efficient, and accountable resolution of civic issues across Indian cities.
+    </p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:48px">
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:12px">🎯</div>
+      <h3 style="font-size:18px;margin-bottom:8px">Our Mission</h3>
+      <p style="color:var(--text-secondary);font-size:14px;line-height:1.8">
+        To bridge the gap between citizens and government authorities by providing a technology-driven,
+        transparent platform for reporting and resolving civic issues efficiently.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-size:32px;margin-bottom:12px">💡</div>
+      <h3 style="font-size:18px;margin-bottom:8px">Our Vision</h3>
+      <p style="color:var(--text-secondary);font-size:14px;line-height:1.8">
+        A future where every pothole, drainage issue, or public safety hazard is reported,
+        classified, and resolved in record time — powered by artificial intelligence.
+      </p>
+    </div>
+  </div>
+
+  <h2 style="margin-bottom:24px">Technology Stack</h2>
+  <div class="features-grid" style="margin-bottom:48px">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(29,111,235,0.15)">⚡</div>
+      <h3>FastAPI Backend</h3>
+      <p>High-performance Python REST API with automatic documentation, type validation, and async support.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(0,212,255,0.15)">🧠</div>
+      <h3>NLP Classification</h3>
+      <p>Rule-based natural language processing module that classifies civic complaints into relevant categories automatically.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(0,230,118,0.15)">📊</div>
+      <h3>SQLite + SQLAlchemy</h3>
+      <p>Lightweight, zero-configuration database with a powerful ORM layer for robust data management.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,152,0,0.15)">🐳</div>
+      <h3>Docker Deployment</h3>
+      <p>Containerized application ready for one-command deployment using Docker Compose.</p>
+    </div>
+  </div>
+
+  <div class="card" style="max-width:700px">
+    <h3 style="margin-bottom:16px">API Documentation</h3>
+    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:16px">
+      NCIP provides a complete REST API. Interactive documentation is available at:
+    </p>
+    <div style="background:var(--bg-secondary);padding:14px;border-radius:var(--radius);font-family:var(--font-mono);font-size:13px;color:var(--accent-cyan)">
+      http://localhost:8000/api/docs
+    </div>
+    <p style="color:var(--text-secondary);font-size:12px;margin-top:8px">Swagger UI with full endpoint documentation and live testing</p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

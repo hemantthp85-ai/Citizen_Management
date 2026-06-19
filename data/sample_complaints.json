@@ -1,0 +1,42 @@
+[
+  {
+    "citizen_name": "Rajesh Kumar",
+    "citizen_email": "rajesh@example.com",
+    "description": "Large pothole on MG Road near metro station causing accidents and traffic jams",
+    "location": "MG Road, Bangalore",
+    "expected_category": "Road Issue",
+    "expected_priority": "High"
+  },
+  {
+    "citizen_name": "Priya Sharma",
+    "citizen_email": "priya@example.com",
+    "description": "Garbage overflow near market area creating bad smell and health hazard",
+    "location": "Koramangala, Bangalore",
+    "expected_category": "Sanitation",
+    "expected_priority": "Medium"
+  },
+  {
+    "citizen_name": "Amit Singh",
+    "citizen_email": "amit@example.com",
+    "description": "Water pipe burst causing severe flooding and water logging everywhere on the street",
+    "location": "Indiranagar, Bangalore",
+    "expected_category": "Water Supply",
+    "expected_priority": "High"
+  },
+  {
+    "citizen_name": "Sunita Reddy",
+    "citizen_email": "sunita@example.com",
+    "description": "Streetlight not working for three days making road dangerous at night",
+    "location": "HSR Layout, Bangalore",
+    "expected_category": "Electricity",
+    "expected_priority": "Medium"
+  },
+  {
+    "citizen_name": "Mohammed Ali",
+    "citizen_email": "ali@example.com",
+    "description": "Blocked drain causing dangerous flood conditions during rain in the area",
+    "location": "Whitefield, Bangalore",
+    "expected_category": "Drainage",
+    "expected_priority": "High"
+  }
+]

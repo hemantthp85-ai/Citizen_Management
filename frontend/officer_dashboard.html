@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Dashboard — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Officer Console</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="officer_dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="#" id="nav-logout" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <div class="flex-between">
+      <div>
+        <h1 class="page-title">Officer Dashboard</h1>
+        <p class="page-subtitle">Manage and resolve civic complaints</p>
+      </div>
+      <a href="analytics.html" class="btn btn-secondary">📊 Analytics</a>
+    </div>
+  </div>
+
+  <div id="officer-alert"></div>
+
+  <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:32px">
+    <div class="stat-card blue"><div class="stat-label">Total</div><div class="stat-value" id="total-count">—</div></div>
+    <div class="stat-card orange"><div class="stat-label">Pending</div><div class="stat-value" id="pending-count">—</div></div>
+    <div class="stat-card blue"><div class="stat-label">In Progress</div><div class="stat-value" id="progress-count">—</div></div>
+    <div class="stat-card green"><div class="stat-label">Resolved</div><div class="stat-value" id="resolved-count">—</div></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <select id="filter-status">
+      <option value="">All Statuses</option>
+      <option>Pending</option>
+      <option>In Progress</option>
+      <option>Resolved</option>
+      <option>Rejected</option>
+    </select>
+    <select id="filter-priority">
+      <option value="">All Priorities</option>
+      <option>High</option>
+      <option>Medium</option>
+      <option>Low</option>
+    </select>
+    <select id="filter-category">
+      <option value="">All Categories</option>
+      <option>Road Issue</option>
+      <option>Sanitation</option>
+      <option>Water Supply</option>
+      <option>Electricity</option>
+      <option>Drainage</option>
+      <option>Public Safety</option>
+      <option>General</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Citizen</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="complaints-tbody">
+        <tr><td colspan="7" class="text-center text-muted" style="padding:40px">
+          <span class="spinner"></span> Loading...
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Update Modal -->
+<div id="update-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Update Complaint</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select id="modal-status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+        <option>Rejected</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Officer Notes</label>
+      <textarea id="modal-notes" rows="3" placeholder="Add notes or update for the citizen..."></textarea>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:flex-end">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitUpdate()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

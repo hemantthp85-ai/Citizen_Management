@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — NCIP</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="login.html" id="nav-login" class="nav-btn btn">Sign In</a></li>
+    <li><a href="#" id="nav-dashboard" class="hidden">Dashboard</a></li>
+    <li><a href="#" id="nav-logout" class="hidden" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-subtitle">Reach out to the NCIP team</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+    <div>
+      <div class="card mb-3">
+        <h3 style="margin-bottom:20px">Send a Message</h3>
+        <div id="contact-alert"></div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>Technical Issue</option>
+            <option>Complaint Escalation</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Describe your query..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="showAlert(document.getElementById('contact-alert'), 'Message sent! We\'ll respond within 24 hours.', 'success')">Send Message</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card mb-3">
+        <h3 style="margin-bottom:16px">📞 Contact Information</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="font-size:20px">📧</div>
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2px">Email</div>
+              <div style="font-size:14px">complaints@ncip.gov.in</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="font-size:20px">📱</div>
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2px">Helpline</div>
+              <div style="font-size:14px">1800-CIVIC-HELP (Mon–Sat, 9AM–6PM)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="font-size:20px">🚨</div>
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2px">Emergency</div>
+              <div style="font-size:14px;color:var(--accent-red)">112 (24/7)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="font-size:20px">🏢</div>
+            <div>
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:2px">Office</div>
+              <div style="font-size:14px">Ministry of Urban Development, New Delhi – 110001</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px">🕐 Working Hours</h3>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:2.2">
+          Monday – Friday: 9:00 AM – 6:00 PM<br>
+          Saturday: 9:00 AM – 1:00 PM<br>
+          Sunday: Closed<br>
+          <span style="color:var(--accent-red)">Emergency: 24/7</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

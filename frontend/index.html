@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCIP — National Civic Intelligence Platform</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">🏛</div>
+    <div><div class="brand-text">NCIP</div><div class="brand-sub">Civic Intelligence</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="report_issue.html">Report Issue</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="chatbot.html">AI Assistant</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="login.html" id="nav-login" class="nav-btn btn">Sign In</a></li>
+    <li><a href="#" id="nav-dashboard" class="hidden">Dashboard</a></li>
+    <li><a href="#" id="nav-logout" class="hidden" style="color:var(--accent-red)">Logout</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">🇮🇳 &nbsp; GOVERNMENT OF INDIA INITIATIVE</div>
+  <h1>Report Civic Issues.<br><span>AI-Powered Resolution.</span></h1>
+  <p>Submit civic complaints and let our AI system classify, prioritize, and route them to the right authority — faster than ever before.</p>
+  <div class="hero-actions">
+    <a href="report_issue.html" class="btn btn-primary btn-lg">🚨 Report an Issue</a>
+    <a href="chatbot.html" class="btn btn-secondary btn-lg">🤖 Ask AI Assistant</a>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Live Stats -->
+  <div id="hero-stats" class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-label">Total Complaints</div>
+      <div class="stat-value" id="stat-total">—</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value" id="stat-pending">—</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value" id="stat-progress">—</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Resolved</div>
+      <div class="stat-value" id="stat-resolved">—</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div style="text-align:center;margin-bottom:12px">
+    <span class="hero-badge">PLATFORM FEATURES</span>
+  </div>
+  <h2 style="text-align:center;font-size:28px;margin-bottom:8px">Built for Citizens, Powered by AI</h2>
+  <p style="text-align:center;color:var(--text-secondary);margin-bottom:8px">Every complaint is automatically analyzed by our AI system</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(29,111,235,0.15)">🧠</div>
+      <h3>AI Classification</h3>
+      <p>Our NLP engine automatically identifies the type of civic issue — road, sanitation, water, electricity — and routes it instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(244,67,54,0.15)">🚨</div>
+      <h3>Priority Detection</h3>
+      <p>Dangerous situations like floods and accidents are flagged as High Priority automatically, ensuring urgent attention.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(0,230,118,0.15)">📊</div>
+      <h3>Real-Time Analytics</h3>
+      <p>Live dashboards show complaint trends, resolution rates, and category breakdowns across the city.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(0,212,255,0.15)">🤖</div>
+      <h3>AI Chatbot</h3>
+      <p>Get instant answers about reporting, tracking complaints, or contacting civic authorities 24/7.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(255,152,0,0.15)">📸</div>
+      <h3>Image Analysis</h3>
+      <p>Upload photos of civic issues for automatic visual analysis that supplements your complaint description.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:rgba(171,71,188,0.15)">🎫</div>
+      <h3>Ticket Tracking</h3>
+      <p>Every complaint gets a unique NCIP ticket ID. Track progress from submission to resolution in real-time.</p>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;margin:40px 0">
+    <h2 style="text-align:center;margin-bottom:32px">How It Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center">
+      <div>
+        <div style="font-size:40px;margin-bottom:12px">📝</div>
+        <h4>1. Submit</h4>
+        <p style="color:var(--text-secondary);font-size:13px">Fill in the complaint form with description and location</p>
+      </div>
+      <div>
+        <div style="font-size:40px;margin-bottom:12px">🧠</div>
+        <h4>2. AI Processes</h4>
+        <p style="color:var(--text-secondary);font-size:13px">AI classifies category and detects urgency level</p>
+      </div>
+      <div>
+        <div style="font-size:40px;margin-bottom:12px">📨</div>
+        <h4>3. Assigned</h4>
+        <p style="color:var(--text-secondary);font-size:13px">Routed to the right officer based on category</p>
+      </div>
+      <div>
+        <div style="font-size:40px;margin-bottom:12px">✅</div>
+        <h4>4. Resolved</h4>
+        <p style="color:var(--text-secondary);font-size:13px">Officer resolves and updates status in real-time</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:40px 0">
+    <h2 style="margin-bottom:16px">Ready to report a problem?</h2>
+    <p style="color:var(--text-secondary);margin-bottom:24px">Join thousands of citizens making their city better</p>
+    <a href="report_issue.html" class="btn btn-primary btn-lg">Report Issue Now →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-brand" style="text-decoration:none">
+        <div class="logo-icon">🏛</div>
+        <div><div class="brand-text">NCIP</div><div class="brand-sub">National Civic Intelligence Platform</div></div>
+      </a>
+      <p>An AI-powered citizen grievance platform enabling transparent, efficient, and accountable governance.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="report_issue.html">Report Issue</a></li>
+        <li><a href="citizen_dashboard.html">My Complaints</a></li>
+        <li><a href="analytics.html">Analytics</a></li>
+        <li><a href="chatbot.html">AI Assistant</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About NCIP</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Emergency</h4>
+      <ul>
+        <li><a href="#">Police: 100</a></li>
+        <li><a href="#">Fire: 101</a></li>
+        <li><a href="#">Ambulance: 108</a></li>
+        <li><a href="#">Helpline: 1800-CIVIC</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 National Civic Intelligence Platform. Government of India.</span>
+    <span style="font-family:var(--font-mono);font-size:11px">v1.0.0 · API: /api/docs</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  // Load live stats
+  fetch('http://localhost:8000/analytics/summary')
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById('stat-total').textContent = data.total_complaints;
+      document.getElementById('stat-pending').textContent = data.pending;
+      document.getElementById('stat-progress').textContent = data.in_progress;
+      document.getElementById('stat-resolved').textContent = data.resolved;
+    }).catch(() => {
+      ['stat-total','stat-pending','stat-progress','stat-resolved'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+      });
+    });
+</script>
+</body>
+</html>
