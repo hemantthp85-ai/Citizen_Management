@@ -7,6 +7,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import os
 
 from backend.database import engine, Base
@@ -38,6 +40,22 @@ app.add_middleware(
 # Mount uploads directory for serving images
 os.makedirs("uploads", exist_ok=True)
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+# -------------------------
+# Serve Frontend
+# -------------------------
+
+FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
+
+# CSS
+app.mount("/css", StaticFiles(directory=os.path.join(FRONTEND_DIR, "css")), name="css")
+
+# JavaScript
+app.mount("/js", StaticFiles(directory=os.path.join(FRONTEND_DIR, "js")), name="js")
+
+# Images (only if present)
+images_path = os.path.join(FRONTEND_DIR, "images")
+if os.path.exists(images_path):
+    app.mount("/images", StaticFiles(directory=images_path), name="images")
 
 # Register all route modules
 app.include_router(auth.router)
@@ -45,14 +63,9 @@ app.include_router(complaints.router)
 app.include_router(analytics.router)
 app.include_router(chatbot.router)
 
-@app.get("/")
-def root():
-    return {
-        "message": "Welcome to NCIP API",
-        "version": "1.0.0",
-        "docs": "/api/docs",
-        "status": "running"
-    }
+@app.get("/", include_in_schema=False)
+async def home():
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 
 @app.get("/health")
 def health_check():
